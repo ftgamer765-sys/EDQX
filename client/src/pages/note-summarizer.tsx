@@ -56,6 +56,7 @@ export default function NoteSummarizer() {
             <option>In Brief</option>
             <option>Detailed Explanation</option>
             <option>Key Bullet Points</option>
+            <option>Study Guide</option>
           </select>
           <textarea
             value={text}

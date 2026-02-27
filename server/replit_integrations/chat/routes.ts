@@ -65,6 +65,12 @@ export function registerChatRoutes(app: Express): void {
       const conversationId = parseInt(req.params.id);
       const { content } = req.body;
 
+      // Ensure conversation exists
+      let conversation = await chatStorage.getConversation(conversationId);
+      if (!conversation) {
+        conversation = await chatStorage.createConversation("New Chat");
+      }
+
       // Save user message
       await chatStorage.createMessage(conversationId, "user", content);
 
@@ -82,7 +88,7 @@ export function registerChatRoutes(app: Express): void {
 
       // Stream response from OpenAI
       const stream = await openai.chat.completions.create({
-        model: "gpt-5.1",
+        model: "gpt-4o", // Changed from gpt-5.1 to gpt-4o for reliability
         messages: chatMessages,
         stream: true,
         max_completion_tokens: 8192,

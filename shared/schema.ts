@@ -46,8 +46,15 @@ export const activityLogs = pgTable("activity_logs", {
   createdAt: timestamp("created_at").defaultNow(),
 });
 
-export const insertStudySessionSchema = createInsertSchema(studySessions).omit({ id: true, userId: true, createdAt: true });
-export const insertReminderSchema = createInsertSchema(reminders).omit({ id: true, userId: true, createdAt: true });
+export const insertStudySessionSchema = createInsertSchema(studySessions, {
+  startTime: z.coerce.date(),
+  endTime: z.coerce.date(),
+}).omit({ id: true, userId: true, createdAt: true });
+
+export const insertReminderSchema = createInsertSchema(reminders, {
+  dueDate: z.coerce.date(),
+}).omit({ id: true, userId: true, createdAt: true });
+
 export const insertNoteSchema = createInsertSchema(notes).omit({ id: true, userId: true, createdAt: true, summary: true });
 
 export type StudySession = typeof studySessions.$inferSelect;
