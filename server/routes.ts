@@ -127,9 +127,17 @@ export async function registerRoutes(
 
       // Call OpenAI to generate summary
       const completion = await openai.chat.completions.create({
-        model: "gpt-5.1",
+        model: "gpt-4o", // Changed from gpt-5.1 to gpt-4o for reliability
         messages: [
-          { role: "system", content: `You are an expert summarizer. Summarize the following text using this format: ${input.summaryType}. Return ONLY the summary, no markdown formatting like \`\`\`, just the raw text.` },
+          { 
+            role: "system", 
+            content: `You are an expert academic assistant. Generate a response based on the summary type: ${input.summaryType}. 
+            - In Brief: A concise 2-3 sentence summary.
+            - Detailed Explanation: A comprehensive breakdown of all concepts.
+            - Key Bullet Points: A list of the most important facts.
+            - Study Guide: A structured guide with definitions and practice questions.
+            Return ONLY the generated content, no markdown formatting like \`\`\`, just the raw text.` 
+          },
           { role: "user", content: input.originalText }
         ]
       });
