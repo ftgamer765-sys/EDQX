@@ -1,0 +1,240 @@
+Create a modern, responsive web app called "StudySphere – AI Student Companion".
+
+🎯 Target Users:
+
+School and college students.
+
+🎨 Design Requirements:
+
+Clean, minimal, modern UI
+
+Soft gradient background (blue + purple theme)
+
+Smooth animations
+
+Mobile-first responsive design
+
+Sidebar navigation on desktop, bottom navigation on mobile
+
+Use modern cards, rounded corners, soft shadows
+
+Dark mode + Light mode toggle
+
+🔐 Authentication System
+
+Create:
+
+Sign Up page
+
+Login page
+
+Forgot Password
+
+User profile section
+
+Store user data securely.
+
+🏠 Dashboard Page
+
+Create a smart student dashboard that includes:
+
+📊 Activity Tracking
+
+Daily study hours
+
+Tasks completed
+
+AI questions asked
+
+Notes summarized
+
+Weekly progress graph
+
+Streak counter (study streak 🔥)
+
+📈 Visual Elements
+
+Progress bars
+
+Pie chart for subject distribution
+
+Line graph for weekly study hours
+
+Motivational quote section
+
+📅 Session Planner
+
+Create a daily planner where students can:
+
+Add study sessions
+
+Set subject name
+
+Add start time & end time
+
+Add break time
+
+Add priority (High, Medium, Low)
+
+Drag & drop to rearrange sessions
+
+Mark session as completed
+
+Include:
+
+Calendar view
+
+Today’s schedule view
+
+Weekly overview
+
+🤖 AI Tutor Section
+
+Create an AI-powered tutor where:
+
+Students can ask any academic question
+
+AI gives clear, structured answers
+
+Supports all subjects (Math, Science, History, Coding, etc.)
+
+Provides:
+
+Simple explanation
+
+Step-by-step solution (for math)
+
+Examples
+
+Key concepts
+
+Include:
+
+Chat interface UI
+
+Message bubbles
+
+Typing animation
+
+Save chat history
+
+Clear chat button
+
+📝 Note Summarizer Section
+
+Allow students to:
+
+Paste a paragraph or full chapter
+
+Upload PDF or text file
+
+Add summary type options:
+
+In Brief (short summary)
+
+Detailed Explanation
+
+Study Guide Format
+
+Key Points Only
+
+Bullet Format
+
+Display summary in a clean card layout.
+
+Add:
+
+Copy button
+
+Download as PDF option
+
+Save to notes
+
+⏰ Smart Reminder System
+
+Students can set reminders for:
+
+Exams
+
+Homework
+
+Projects
+
+Study sessions
+
+Features:
+
+Date & time picker
+
+Push notification support
+
+Email reminder option
+
+Priority tagging
+
+Recurring reminder option
+
+Show upcoming reminders on dashboard.
+
+💾 Database Requirements
+
+Store:
+
+User profile
+
+Study sessions
+
+Reminders
+
+AI chat history
+
+Notes & summaries
+
+Activity logs
+
+🧠 Smart Features
+
+Add:
+
+Productivity score (based on activity)
+
+Weekly performance report
+
+AI-based study suggestions
+
+Study streak system
+
+Gamification badges
+
+🛠 Tech Stack
+
+Use:
+
+React or Next.js frontend
+
+Modern UI library (Tailwind CSS)
+
+Backend with authentication
+
+Database integration
+
+AI API integration for Tutor & Summarizer
+
+⚡ Extra Features
+
+Search bar
+
+Notifications panel
+
+Settings page
+
+Data export option
+
+Fully responsive
+
+Fast loading
+
+Secure authentication
+
+Create this as a production-ready SaaS-style web application with clean code structure and scalable architecture.
+Note: - don't use the lovable cloud and supabase.co for backend use Firebase for backend got it
