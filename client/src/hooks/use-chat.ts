@@ -13,7 +13,7 @@ export function useChat(conversationId: number = 1) {
   const [isTyping, setIsTyping] = useState(false);
   const queryClient = useQueryClient();
 
-  const sendMessage = useCallback(async (content: string) => {
+  const sendMessage = useCallback(async (content: string, image?: string) => {
     const userMessage: ChatMessage = { id: Date.now().toString(), role: "user", content };
     setMessages(prev => [...prev, userMessage]);
     setIsTyping(true);
@@ -22,7 +22,7 @@ export function useChat(conversationId: number = 1) {
       const res = await fetch(`/api/conversations/${conversationId}/messages`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ content }),
+        body: JSON.stringify({ content, image }),
         credentials: "include"
       });
 
