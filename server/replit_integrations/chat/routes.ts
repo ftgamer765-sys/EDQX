@@ -63,7 +63,7 @@ export function registerChatRoutes(app: Express): void {
   app.post("/api/conversations/:id/messages", async (req: Request, res: Response) => {
     try {
       const conversationId = parseInt(req.params.id);
-      const { content } = req.body;
+      const { content, image } = req.body;
 
       // Ensure conversation exists
       let conversation = await chatStorage.getConversation(conversationId);
@@ -71,7 +71,16 @@ export function registerChatRoutes(app: Express): void {
         conversation = await chatStorage.createConversation("New Chat");
       }
 
-      // Save user message
+      // Handle image if present (Vision API)
+      const userContent: any[] = [{ type: "text", text: content }];
+      if (image) {
+        userContent.push({
+          type: "image_url",
+          image_url: { url: image } // base64 data URL
+        });
+      }
+
+      // Save user message (content only for simplicity in DB, but we use vision for processing)
       await chatStorage.createMessage(conversationId, "user", content);
 
       // Get conversation history for context
@@ -81,6 +90,11 @@ export function registerChatRoutes(app: Express): void {
         content: m.content,
       }));
 
+      // Replace the last message with multimodal content if image exists
+      if (image && chatMessages.length > 0) {
+        chatMessages[chatMessages.length - 1].content = userContent as any;
+      }
+
       // Set up SSE
       res.setHeader("Content-Type", "text/event-stream");
       res.setHeader("Cache-Control", "no-cache");
@@ -88,8 +102,17 @@ export function registerChatRoutes(app: Express): void {
 
       // Stream response from OpenAI
       const stream = await openai.chat.completions.create({
-        model: "gpt-4o", // Changed from gpt-5.1 to gpt-4o for reliability
-        messages: chatMessages,
+        model: "gpt-4o",
+        messages: [
+          { 
+            role: "system", 
+            content: "You are an expert AI Study Tutor. Analyze the user's question or image carefully. " +
+            "Determine the depth of answer requested: 'short', 'normal', or 'detailed'. " +
+            "If an image is provided, solve the problem or explain the concept in an easy and short way. " +
+            "Always be encouraging and academic."
+          },
+          ...chatMessages
+        ],
         stream: true,
         max_completion_tokens: 8192,
       });

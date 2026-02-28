@@ -1,22 +1,39 @@
 import { useState, useRef, useEffect } from "react";
 import { useChat } from "@/hooks/use-chat";
-import { BrainCircuit, Send, User } from "lucide-react";
+import { BrainCircuit, Send, User, ImageIcon, X, Loader2 } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 
 export default function AITutor() {
   const { messages, sendMessage, isTyping } = useChat();
   const [input, setInput] = useState("");
+  const [image, setImage] = useState<string | null>(null);
+  const [isUploading, setIsUploading] = useState(false);
   const endOfMessagesRef = useRef<HTMLDivElement>(null);
+  const fileInputRef = useRef<HTMLInputElement>(null);
 
   useEffect(() => {
     endOfMessagesRef.current?.scrollIntoView({ behavior: "smooth" });
   }, [messages, isTyping]);
 
+  const handleImageUpload = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+
+    setIsUploading(true);
+    const reader = new FileReader();
+    reader.onloadend = () => {
+      setImage(reader.result as string);
+      setIsUploading(false);
+    };
+    reader.readAsDataURL(file);
+  };
+
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     if (!input.trim() || isTyping) return;
-    sendMessage(input.trim());
+    sendMessage(input.trim(), image || undefined);
     setInput("");
+    setImage(null);
   };
 
   return (
@@ -48,8 +65,9 @@ export default function AITutor() {
           {messages.map((msg) => (
             <motion.div
               key={msg.id}
-              initial={{ opacity: 0, y: 10 }}
-              animate={{ opacity: 1, y: 0 }}
+              initial={{ opacity: 0, y: 10, scale: 0.95 }}
+              animate={{ opacity: 1, y: 0, scale: 1 }}
+              transition={{ type: "spring", stiffness: 260, damping: 20 }}
               className={`flex gap-4 ${msg.role === "user" ? "flex-row-reverse" : ""}`}
             >
               <div className={`w-10 h-10 shrink-0 rounded-full flex items-center justify-center ${
@@ -57,12 +75,19 @@ export default function AITutor() {
               }`}>
                 {msg.role === "user" ? <User className="w-5 h-5" /> : <BrainCircuit className="w-5 h-5" />}
               </div>
-              <div className={`px-5 py-4 rounded-2xl max-w-[85%] text-sm sm:text-base leading-relaxed whitespace-pre-wrap ${
-                msg.role === "user" 
-                  ? "bg-foreground text-background rounded-tr-sm" 
-                  : "bg-card border shadow-sm rounded-tl-sm"
-              }`}>
-                {msg.content || <span className="animate-pulse">Thinking...</span>}
+              <div className="flex flex-col gap-2 max-w-[85%]">
+                <div className={`px-5 py-4 rounded-2xl text-sm sm:text-base leading-relaxed whitespace-pre-wrap ${
+                  msg.role === "user" 
+                    ? "bg-foreground text-background rounded-tr-sm" 
+                    : "bg-card border shadow-sm rounded-tl-sm"
+                }`}>
+                  {msg.content || (
+                    <div className="flex items-center gap-2">
+                      <Loader2 className="w-4 h-4 animate-spin" />
+                      <span>Thinking...</span>
+                    </div>
+                  )}
+                </div>
               </div>
             </motion.div>
           ))}
@@ -71,8 +96,42 @@ export default function AITutor() {
       </div>
 
       {/* Input Area */}
-      <div className="p-4 bg-background border-t">
+      <div className="p-4 bg-background border-t space-y-4">
+        <AnimatePresence>
+          {image && (
+            <motion.div 
+              initial={{ opacity: 0, scale: 0.8 }}
+              animate={{ opacity: 1, scale: 1 }}
+              exit={{ opacity: 0, scale: 0.8 }}
+              className="relative w-20 h-20 rounded-xl overflow-hidden border-2 border-primary"
+            >
+              <img src={image} alt="Preview" className="w-full h-full object-cover" />
+              <button 
+                onClick={() => setImage(null)}
+                className="absolute top-1 right-1 p-1 bg-background/80 rounded-full text-foreground hover:bg-background"
+              >
+                <X className="w-3 h-3" />
+              </button>
+            </motion.div>
+          )}
+        </AnimatePresence>
+
         <form onSubmit={handleSubmit} className="flex items-center gap-2">
+          <input 
+            type="file"
+            accept="image/*"
+            ref={fileInputRef}
+            onChange={handleImageUpload}
+            className="hidden"
+          />
+          <button
+            type="button"
+            onClick={() => fileInputRef.current?.click()}
+            disabled={isUploading || isTyping}
+            className="w-12 h-12 shrink-0 rounded-full bg-secondary flex items-center justify-center hover:bg-secondary/80 transition-colors"
+          >
+            {isUploading ? <Loader2 className="w-5 h-5 animate-spin" /> : <ImageIcon className="w-5 h-5" />}
+          </button>
           <input
             value={input}
             onChange={(e) => setInput(e.target.value)}
@@ -81,7 +140,7 @@ export default function AITutor() {
           />
           <button
             type="submit"
-            disabled={!input.trim() || isTyping}
+            disabled={!input.trim() || isTyping || isUploading}
             className="w-14 h-14 shrink-0 rounded-full bg-primary text-white flex items-center justify-center hover:scale-105 active:scale-95 transition-transform disabled:opacity-50 disabled:hover:scale-100"
           >
             <Send className="w-5 h-5 ml-1" />
