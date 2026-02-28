@@ -14,7 +14,7 @@ export function useChat(conversationId: number = 1) {
   const queryClient = useQueryClient();
 
   const sendMessage = useCallback(async (content: string, image?: string) => {
-    const userMessage: ChatMessage = { id: Date.now().toString(), role: "user", content };
+    const userMessage: ChatMessage = { id: Date.now().toString(), role: "user", content, image } as any;
     setMessages(prev => [...prev, userMessage]);
     setIsTyping(true);
 

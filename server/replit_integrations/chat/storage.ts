@@ -35,8 +35,8 @@ export const chatStorage: IChatStorage = {
     return db.select().from(messages).where(eq(messages.conversationId, conversationId)).orderBy(messages.createdAt);
   },
 
-  async createMessage(conversationId: number, role: string, content: string) {
-    const [message] = await db.insert(messages).values({ conversationId, role, content }).returning();
+  async createMessage(conversationId: number, role: string, content: string, image?: string) {
+    const [message] = await db.insert(messages).values({ conversationId, role, content, image }).returning();
     return message;
   },
 };
