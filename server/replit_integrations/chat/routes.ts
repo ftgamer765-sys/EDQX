@@ -80,8 +80,8 @@ export function registerChatRoutes(app: Express): void {
         });
       }
 
-      // Save user message (content only for simplicity in DB, but we use vision for processing)
-      await chatStorage.createMessage(conversationId, "user", content);
+      // Save user message
+      await chatStorage.createMessage(conversationId, "user", content, image);
 
       // Get conversation history for context
       const messages = await chatStorage.getMessagesByConversation(conversationId);

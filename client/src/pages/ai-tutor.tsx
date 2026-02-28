@@ -76,6 +76,11 @@ export default function AITutor() {
                 {msg.role === "user" ? <User className="w-5 h-5" /> : <BrainCircuit className="w-5 h-5" />}
               </div>
               <div className="flex flex-col gap-2 max-w-[85%]">
+                {msg.role === "user" && (msg as any).image && (
+                  <div className="rounded-2xl overflow-hidden border border-border shadow-sm max-w-sm ml-auto">
+                    <img src={(msg as any).image} alt="Uploaded" className="w-full h-auto object-contain max-h-60" />
+                  </div>
+                )}
                 <div className={`px-5 py-4 rounded-2xl text-sm sm:text-base leading-relaxed whitespace-pre-wrap ${
                   msg.role === "user" 
                     ? "bg-foreground text-background rounded-tr-sm" 
