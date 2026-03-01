@@ -91,12 +91,19 @@ export default function AITutor() {
                 <div className={`px-5 py-4 rounded-2xl text-sm sm:text-base leading-relaxed whitespace-pre-wrap ${
                   msg.role === "user" 
                     ? "bg-foreground text-background rounded-tr-sm" 
-                    : "bg-card border shadow-sm rounded-tl-sm"
+                    : "bg-card border shadow-sm rounded-tl-sm min-h-[3.5rem] flex items-center"
                 }`}>
                   {msg.content || (
-                    <div className="flex items-center gap-2">
-                      <Loader2 className="w-4 h-4 animate-spin" />
-                      <span>{isAnalyzing ? "Analyzing the picture..." : "Generating answer..."}</span>
+                    <div className="flex flex-col gap-1">
+                      <div className="flex items-center gap-1.5 text-primary/80 font-medium text-sm mb-1">
+                        <Loader2 className="w-3.5 h-3.5 animate-spin" />
+                        <span>{isAnalyzing ? "Analyzing the picture" : "Generating answer"}</span>
+                      </div>
+                      <div className="flex items-center h-4">
+                        <span className="typing-dot"></span>
+                        <span className="typing-dot"></span>
+                        <span className="typing-dot"></span>
+                      </div>
                     </div>
                   )}
                 </div>
