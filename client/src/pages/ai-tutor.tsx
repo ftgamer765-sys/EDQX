@@ -8,12 +8,13 @@ export default function AITutor() {
   const [input, setInput] = useState("");
   const [image, setImage] = useState<string | null>(null);
   const [isUploading, setIsUploading] = useState(false);
+  const [isAnalyzing, setIsAnalyzing] = useState(false);
   const endOfMessagesRef = useRef<HTMLDivElement>(null);
   const fileInputRef = useRef<HTMLInputElement>(null);
 
   useEffect(() => {
     endOfMessagesRef.current?.scrollIntoView({ behavior: "smooth" });
-  }, [messages, isTyping]);
+  }, [messages, isTyping, isAnalyzing]);
 
   const handleImageUpload = (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
@@ -28,12 +29,18 @@ export default function AITutor() {
     reader.readAsDataURL(file);
   };
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!input.trim() || isTyping) return;
-    sendMessage(input.trim(), image || undefined);
+    
+    const currentImage = image;
+    setIsAnalyzing(!!currentImage);
+    
     setInput("");
     setImage(null);
+    
+    await sendMessage(input.trim(), currentImage || undefined);
+    setIsAnalyzing(false);
   };
 
   return (
@@ -89,7 +96,7 @@ export default function AITutor() {
                   {msg.content || (
                     <div className="flex items-center gap-2">
                       <Loader2 className="w-4 h-4 animate-spin" />
-                      <span>Thinking...</span>
+                      <span>{isAnalyzing ? "Analyzing the picture..." : "Generating answer..."}</span>
                     </div>
                   )}
                 </div>
