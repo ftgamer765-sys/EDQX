@@ -2,6 +2,7 @@ import { Link, useLocation } from "wouter";
 import { LayoutDashboard, Calendar, BrainCircuit, FileText, Bell, LogOut, Menu, X, Sun, Moon } from "lucide-react";
 import { useAuth } from "@/hooks/use-auth";
 import { useState, useEffect } from "react";
+import logoPng from "@assets/Gemini_Generated_Image_zgi6bzzgi6bzzgi6_1772348511139.png";
 
 const NAV_ITEMS = [
   { href: "/", label: "Dashboard", icon: LayoutDashboard },
@@ -55,11 +56,11 @@ export function Layout({ children }: { children: React.ReactNode }) {
       {/* Desktop Sidebar */}
       <aside className="hidden md:flex flex-col w-64 glass border-r z-20">
         <div className="p-6 flex items-center gap-3">
-          <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-primary to-accent flex items-center justify-center shadow-lg shadow-primary/20">
-            <BrainCircuit className="w-6 h-6 text-white" />
+          <div className="w-10 h-10 rounded-xl overflow-hidden shadow-lg shadow-primary/20">
+            <img src={logoPng} alt="EDQX Logo" className="w-full h-full object-cover" />
           </div>
-          <h1 className="text-xl font-display font-bold tracking-tight bg-clip-text text-transparent bg-gradient-to-r from-primary to-accent">
-            StudySphere
+          <h1 className="text-2xl font-display font-bold tracking-tight bg-clip-text text-transparent bg-gradient-to-r from-primary to-accent">
+            EDQX
           </h1>
         </div>
 
@@ -90,8 +91,8 @@ export function Layout({ children }: { children: React.ReactNode }) {
       {/* Mobile Header */}
       <header className="md:hidden glass border-b fixed top-0 left-0 right-0 h-16 flex items-center justify-between px-4 z-30">
         <div className="flex items-center gap-2">
-          <BrainCircuit className="w-6 h-6 text-primary" />
-          <span className="font-display font-bold text-lg">StudySphere</span>
+          <img src={logoPng} alt="EDQX Logo" className="w-8 h-8 rounded-lg object-cover" />
+          <span className="font-display font-bold text-xl tracking-tight bg-clip-text text-transparent bg-gradient-to-r from-primary to-accent">EDQX</span>
         </div>
         <div className="flex items-center gap-2">
           <button onClick={() => setIsDark(!isDark)} className="p-2">
