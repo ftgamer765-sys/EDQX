@@ -93,7 +93,7 @@ export default function AITutor() {
                     ? "bg-foreground text-background rounded-tr-sm" 
                     : "bg-card border shadow-sm rounded-tl-sm min-h-[3.5rem] flex items-center"
                 }`}>
-                  {msg.content || (
+                  {!msg.content && msg.role === "assistant" && (
                     <div className="flex flex-col gap-1">
                       <div className="flex items-center gap-1.5 text-primary/80 font-medium text-sm mb-1">
                         <Loader2 className="w-3.5 h-3.5 animate-spin" />
@@ -106,6 +106,7 @@ export default function AITutor() {
                       </div>
                     </div>
                   )}
+                  {msg.content}
                 </div>
               </div>
             </motion.div>
